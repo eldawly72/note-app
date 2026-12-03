@@ -1,0 +1,7 @@
+plugins{id 'com.android.application'}
+android{namespace 'app.daftar.notes';compileSdk 34
+ defaultConfig{applicationId 'app.daftar.notes';minSdk 29;targetSdk 34;versionCode 12;versionName '13.0'}
+ signingConfigs{rel{storeFile file(System.getenv('NOTE_KEYSTORE')?:'release.jks');storePassword System.getenv('NOTE_STORE_PASS');keyAlias System.getenv('NOTE_KEY_ALIAS')?:'key';keyPassword System.getenv('NOTE_KEY_PASS')}}
+ buildTypes{release{minifyEnabled false;signingConfig signingConfigs.rel}}
+ compileOptions{sourceCompatibility JavaVersion.VERSION_1_8;targetCompatibility JavaVersion.VERSION_1_8}}
+dependencies{implementation 'com.google.android.gms:play-services-auth:21.2.0'}

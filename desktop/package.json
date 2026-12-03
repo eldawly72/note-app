@@ -1,0 +1,45 @@
+{
+ "name": "note-app",
+ "productName": "Note",
+ "version": "1.0.0",
+ "description": "Note",
+ "author": "Note",
+ "main": "main.js",
+ "build": {
+  "appId": "app.daftar.notes.desktop",
+  "productName": "Note",
+  "icon": "build/icon.ico",
+  "files": [
+   "main.js",
+   "icon.png"
+  ],
+  "win": {
+   "target": [
+    {
+     "target": "nsis",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "signAndEditExecutable": false,
+   "artifactName": "Note-Setup.exe"
+  },
+  "nsis": {
+   "oneClick": true,
+   "perMachine": false,
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "shortcutName": "\u0646\u0648\u062a\u0647",
+   "installerIcon": "build/icon.ico",
+   "uninstallerIcon": "build/icon.ico",
+   "deleteAppDataOnUninstall": false
+  },
+  "afterPack": "afterpack.js"
+ },
+ "devDependencies": {
+  "electron": "33.2.1",
+  "electron-builder": "25.1.8",
+  "resedit": "^2.0.3"
+ }
+}
